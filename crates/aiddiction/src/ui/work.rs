@@ -6,10 +6,8 @@
 
 use std::rc::Rc;
 
-use gpui_adaptive::prim::{Surface, column, pressable, row, spinner, surface};
-use gpui_adaptive::{
-    ActiveColors, ActiveScale, Handler, Icon, IconName, Meter, Note, Sizable as _, Text,
-};
+use fiber::prim::{Surface, column, pressable, row, spinner, surface};
+use fiber::{ActiveColors, ActiveScale, Handler, Icon, IconName, Meter, Note, Sizable as _, Text};
 use gpui_kit::prelude::*;
 use gpui_kit::{AnyElement, App, ElementId, RenderOnce, SharedString, Window, div};
 

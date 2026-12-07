@@ -322,16 +322,16 @@ registry.
 - `session::AgentSession` (entity) is one conversation: its own JSON-RPC over
   the ACP socket, reconnection with `afterSeq`, and the `thread::Thread`
   (pure, tested) the chat draws.
-- The interface is written in gpui-adaptive's intents
-  (`../gpui-mobile-components`, `crates/gpui-adaptive`; its `docs/` has a
+- The interface is written in fiber's intents
+  (`../gpui-mobile-components`, `crates/fiber`; its `docs/` has a
   page per intent): each page is one `Screen`, lists are `Collection`s of
   `ListRow`s, forms are `Form`s, and each draws itself for a pointer or for a
-  finger (`gpui_adaptive::init` in `lib.rs`: touch on Android). No page asks
+  finger (`fiber::init` in `lib.rs`: touch on Android). No page asks
   whether it is on a phone: what changes with the width or the input belongs
   in the intents, and a gap there is filled there.
 - `ui/` calls no gpui-kit component. What no intent is (an agent's steps,
   plan and diff in `ui/work.rs`, the board in `ui/board.rs`) is built from
-  `gpui_adaptive::prim` (`row`, `column`, `surface`, `pressable`,
+  `fiber::prim` (`row`, `column`, `surface`, `pressable`,
   `scroll_x`, `Text`, `Markdown`, `Meter`), `cx.colors()` and `cx.scale()`.
   `crates/aiddiction/clippy.toml` disallows gpui-kit's components with the
   replacement for each; it lives in this crate because `diffreview-ui` is
@@ -356,7 +356,7 @@ registry.
   skill's Coding Guides before changing structure.
 - The chat sums a run of tool calls up in one line (`thread::summarize`,
   `Thread::run_start`); its list redraws from a run's first entry. The plan
-  and the agent's mode sit on the composer (gpui-adaptive's `Composer`); the bar
+  and the agent's mode sit on the composer (fiber's `Composer`); the bar
   has the title, Review and close.
 - A board card whose `Task::session` is still running has "Open conversation"
   among its actions (`ui/project.rs`): the way into the thread an MCP

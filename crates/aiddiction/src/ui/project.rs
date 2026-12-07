@@ -2,8 +2,8 @@
 //! conversations. New conversations and the review start here too.
 
 use aiddiction_api::{InstanceState, Project, ProjectId, ProjectState, Task, TaskStatus, Worktree};
-use gpui_adaptive::prim::column;
-use gpui_adaptive::{
+use fiber::prim::column;
+use fiber::{
     ActiveScale, Banner, Busy, Code, Collection, Command, Confirm, Empty, Env, Icon, IconName,
     ItemActions, ListRow, Note, Screen, SectionHeader, Signal, Stack, Tone,
 };
@@ -178,7 +178,7 @@ impl Shell {
                             .subtitle(state)
                             .signal(signal)
                             .muted(!alive)
-                            .trailing(stop.icon_button(env))
+                            .trailing(stop.icon_button(env, cx))
                         })
                         .collect();
                     for instance in instances.iter().filter(|instance| {
@@ -520,7 +520,7 @@ impl Shell {
                         })
                         .ok();
                 });
-                row.trailing(remove.icon_button(env))
+                row.trailing(remove.icon_button(env, cx))
             })
             .collect();
         column()

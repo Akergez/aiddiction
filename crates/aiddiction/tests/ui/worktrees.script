@@ -4,15 +4,15 @@
 until:page=inbox
 until:projects=1
 wait:800
-click:28,140
+click:40,246
 until:page=projects
-click:220,60
+click:220,96
 until:page=project
 wait:500
 expect:worktrees=1
 shot:worktrees-main
 # New worktree: a name is enough; the branch and the base have defaults.
-click:865,18
+click:810,32
 until:dialog=open
 wait:300
 type:fix-login
@@ -23,21 +23,21 @@ until:worktrees=2
 wait:600
 shot:worktrees-created
 # A conversation in it: the checkout is a choice of its own.
-click:992,18
+click:970,32
 until:dialog=open
 wait:400
-click:550,272
+click:550,388
 wait:400
 shot:worktrees-choice
-click:550,338
+click:550,450
 wait:300
 # The fake agent, by typing in its list.
-click:550,217
+click:550,318
 wait:300
 type:fake
 key:enter
 wait:300
-click:550,356
+click:550,475
 type:please make a file
 key:enter
 until:page=chat
@@ -45,21 +45,21 @@ until:sessions=1
 wait:800
 shot:worktrees-chat
 # Back to the project: the agent works in the worktree.
-click:28,140
+click:40,246
 until:page=projects
-click:220,60
+click:220,96
 until:page=project
 wait:800
 shot:worktrees-running
 # Stop the agent, then the worktree can go.
-click:1060,110
+click:1060,144
 wait:1200
 shot:worktrees-stopped
-click:1062,391
+click:1052,458
 until:dialog=open
 wait:400
 shot:worktrees-remove-confirm
-click:659,205
+click:785,435
 until:worktrees=1
 wait:800
 shot:worktrees-removed

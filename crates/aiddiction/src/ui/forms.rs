@@ -11,7 +11,7 @@ use aiddiction_api::{
     TaskId, TaskInput, TaskStatus,
 };
 use aiddiction_client::ServerClient;
-use gpui_adaptive::{
+use fiber::{
     Collection, Fields, Form, Icon, IconName, ListRow, Note, Purpose, Segments, TextField,
     TextFieldState,
 };

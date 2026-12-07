@@ -6,8 +6,8 @@
 
 use std::rc::Rc;
 
-use gpui_adaptive::prim::{Surface, column, row, scroll_x, surface};
-use gpui_adaptive::{ActiveColors, ActiveScale, Command, Env, Handler, ItemActions, Text};
+use fiber::prim::{Surface, column, row, scroll_x, surface};
+use fiber::{ActiveColors, ActiveScale, Command, Env, Handler, ItemActions, Text};
 use gpui_kit::prelude::*;
 use gpui_kit::{App, ElementId, RenderOnce, SharedString, Window, rems};
 
@@ -116,7 +116,7 @@ impl RenderOnce for Board {
                 .justify_between()
                 .min_h(scale.target)
                 .child(Text::title(column_of.title))
-                .child(column_of.adds.icon_button(env));
+                .child(column_of.adds.icon_button(env, cx));
             surface(Surface::Panel, cx)
                 .gap(scale.space_s)
                 .p(scale.space_m)

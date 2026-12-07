@@ -3,13 +3,13 @@
 # size: 1100x760
 until:page=inbox
 wait:1000
-click:28,728
+click:40,732
 until:page=settings
-click:220,105
+click:220,156
 until:page=agents
 until:agents=3
 wait:300
-click:1030,16
+click:1010,32
 until:dialog=open
 type:My fake
 key:tab

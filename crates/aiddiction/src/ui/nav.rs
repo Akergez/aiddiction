@@ -1,8 +1,8 @@
 //! The list of the settings' pages, and how many conversations wait on the
 //! person: the inbox's count in the rail and the bar.
 
-use gpui_adaptive::{Collection, ListRow, Screen};
-use gpui_adaptive::{Icon, IconName};
+use fiber::{Collection, ListRow, Screen};
+use fiber::{Icon, IconName};
 use gpui_kit::{App, Context, SharedString};
 
 use super::shell::{Page, Shell};

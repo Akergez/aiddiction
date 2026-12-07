@@ -3,19 +3,19 @@
 until:page=inbox
 until:projects=1
 wait:800
-click:378,16
+click:40,148
 until:dialog=open
-click:550,217
+click:550,318
 wait:400
 type:fake
 key:enter
 wait:300
-click:550,350
+click:550,475
 type:please make a file
 key:enter
 until:page=chat
 until:permissions=1
-click:246,180
+click:233,228
 until:busy=no
 wait:500
 click:700,705
@@ -50,22 +50,22 @@ shot:composer-mode-auto
 expect:mode=auto
 # The model and how hard it thinks are menus of their own beside the mode:
 # the agent offers both, and neither hides the other.
-click:544,729
+click:560,725
 wait:400
 shot:composer-model
-click:545,700
+click:560,700
 wait:400
 expect:model=fake-two
-click:631,729
+click:685,725
 wait:400
 shot:composer-effort
-click:633,723
+click:685,723
 wait:400
 expect:thought=high
 # A long model name must not push send off the card.
-click:544,729
+click:560,725
 wait:400
-click:545,723
+click:560,735
 wait:400
 expect:model=fake-long
 wait:300
@@ -78,9 +78,9 @@ click:1066,729
 until:entries=8
 # Opened again from the inbox, the conversation is attached to, not
 # created: the mode is still offered, as it was left.
-click:1056,16
+click:1045,32
 until:chats=0
-click:228,110
+click:228,130
 until:page=chat
 until:mode=auto
 expect:model=fake-long

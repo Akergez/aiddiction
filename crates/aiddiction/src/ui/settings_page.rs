@@ -2,9 +2,7 @@
 //! chosen. The theme lists and the registry browser are the engine's own
 //! (`gpui-zed-themes`); this page only lays them out.
 
-use gpui_adaptive::{
-    Choice, ChoiceEvent, ChoiceOption, ChoiceState, Segments, Setting, Stack, Swatches,
-};
+use fiber::{Choice, ChoiceEvent, ChoiceOption, ChoiceState, Segments, Setting, Stack, Swatches};
 use gpui_adaptive_colors::Color;
 use gpui_kit::component::ThemeMode;
 use gpui_kit::prelude::*;
@@ -125,7 +123,7 @@ impl Render for SettingsPage {
         let theme = |state: &Entity<ChoiceState>, id: &'static str| {
             div().w(rems(14.)).child(Choice::new(state).id(id))
         };
-        let browse = gpui_adaptive::Command::new(
+        let browse = fiber::Command::new(
             "browse-themes",
             if self.browsing { "Done" } else { "Browse…" },
         )
@@ -135,10 +133,10 @@ impl Render for SettingsPage {
                 page.update(cx, |page, cx| page.browse(window, cx)).ok();
             }
         });
-        let env = gpui_adaptive::Env::of(window, cx);
+        let env = fiber::Env::of(window, cx);
         let more = Setting::new("More themes")
             .detail("From the Zed editor's registry")
-            .control(browse.button(env));
+            .control(browse.button(env, cx));
         Stack::new()
             .child(
                 Setting::new("Mode")

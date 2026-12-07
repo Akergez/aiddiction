@@ -205,7 +205,7 @@ fn observe(what: &str, shell: &Entity<Shell>, window: &mut Window, cx: &mut App)
             .to_owned()
         }
         // A form is a dialog on a pointer and a sheet on a finger.
-        "dialog" => if window.has_active_dialog(cx) || gpui_adaptive::Sheet::is_open(window, cx) {
+        "dialog" => if window.has_active_dialog(cx) || fiber::Sheet::is_open(window, cx) {
             "open"
         } else {
             "closed"

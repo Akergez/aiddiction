@@ -7,11 +7,11 @@
 use std::collections::HashSet;
 
 use aiddiction_api::ProjectId;
-use gpui_adaptive::prim::{column, spinner};
-use gpui_adaptive::{
-    ActiveScale, Ask, Banner, Busy, Code, Command, Composer, ComposerEvent, ComposerState, Empty,
-    Feed, FieldEvent, Fold, IconName, Message, Note, Purpose, Suggestion, TextField,
-    TextFieldState, Tone,
+use fiber::prim::{column, spinner};
+use fiber::{
+    ActivePalette, ActiveScale, Ask, Banner, Busy, Code, Command, Composer, ComposerEvent,
+    ComposerState, Empty, Feed, FieldEvent, Fold, IconName, Message, Note, Purpose, Suggestion,
+    TextField, TextFieldState, Tone,
 };
 use gpui_kit::Focusable as _;
 use gpui_kit::prelude::*;
@@ -314,7 +314,7 @@ impl ChatView {
         }
         for item in call.content {
             step = match item {
-                ToolContent::Text(text) => step.child(gpui_adaptive::Text::small(text)),
+                ToolContent::Text(text) => step.child(fiber::Text::small(text)),
                 ToolContent::Diff { path, old, new } => step.child(Diff::new(path, old, new)),
                 ToolContent::Terminal(id) => step.child(Note::new(format!("Terminal {id}"))),
             };
@@ -471,7 +471,7 @@ impl ChatView {
                     ask.body(
                         column()
                             .gap(space)
-                            .child(gpui_adaptive::Text::small(page.message.clone()))
+                            .child(fiber::Text::small(page.message.clone()))
                             .child(Note::new(page.url.clone()).truncate()),
                     )
                     .answer(cancel)
@@ -722,16 +722,21 @@ impl Render for ChatView {
         let composer = composer.suggestions(self.suggestions(cx));
         let composer = self.config_menus(self.mode_menu(composer, cx), cx);
 
+        let palette = cx.palette();
         let scale = cx.scale();
         column()
             .size_full()
+            .bg(palette.surface)
+            .rounded_tl(scale.radius_container)
+            .rounded_bl(scale.radius_container)
+            .overflow_hidden()
             .children(self.render_status(cx))
             .child(feed)
             .child(
-                gpui_adaptive::prim::row().w_full().justify_center().child(
+                fiber::prim::row().w_full().justify_center().child(
                     column()
                         .w_full()
-                        .max_w(rems(gpui_adaptive::feed::READING_WIDTH))
+                        .max_w(rems(fiber::feed::READING_WIDTH))
                         .gap(scale.space_s)
                         .px(scale.space_m)
                         .pt(scale.space_xs)

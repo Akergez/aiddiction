@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 
 use aiddiction_api::{Agent, Project, ProjectId, Worktree, WorktreeId};
-use gpui_adaptive::{
+use fiber::{
     Choice, ChoiceEvent, ChoiceOption, ChoiceState, Fields, Note, TextField, TextFieldState, Tone,
 };
 use gpui_kit::Focusable as _;

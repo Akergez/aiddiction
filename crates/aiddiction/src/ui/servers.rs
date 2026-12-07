@@ -2,8 +2,8 @@
 //! in use (whose projects and agents are listed; the inbox has them all). Adding one checks it first, so a typo is found here and not later.
 
 use aiddiction_client::ServerClient;
-use gpui_adaptive::IconName;
-use gpui_adaptive::{Collection, Command, Confirm, Empty, Form, ItemActions, ListRow, Screen};
+use fiber::IconName;
+use fiber::{Collection, Command, Confirm, Empty, Form, ItemActions, ListRow, Screen};
 use gpui_kit::prelude::*;
 use gpui_kit::{AppContext, Context, SharedString, Window};
 

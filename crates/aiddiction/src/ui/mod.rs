@@ -15,7 +15,7 @@ mod settings_page;
 pub(crate) mod shell;
 mod work;
 
-use gpui_adaptive::AppFrame;
+use fiber::AppFrame;
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyWindowHandle, App, Bounds, Global, Pixels, SharedString, WindowBounds, WindowOptions, px,
@@ -68,7 +68,7 @@ pub fn toast_error(message: impl Into<SharedString>, cx: &mut App) {
         return;
     };
     let _ = handle.update(cx, |_, window, cx| {
-        gpui_adaptive::Notice::error(message).push(window, cx)
+        fiber::Notice::error(message).push(window, cx)
     });
 }
 

@@ -9,7 +9,7 @@ wait:300
 shot:settings-light
 expect:theme=light
 # Dark.
-click:1059,73
+click:970,148
 until:theme=dark
 wait:300
 shot:settings-dark

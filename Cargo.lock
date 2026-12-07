@@ -154,7 +154,7 @@ dependencies = [
  "diffreview",
  "diffreview-ui",
  "embed-resource",
- "gpui-adaptive",
+ "fiber",
  "gpui-adaptive-colors",
  "gpui-android-glue",
  "gpui-kit",
@@ -2001,6 +2001,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "fiber"
+version = "0.7.0"
+source = "git+https://github.com/Akergez/gpui-mobile-components?tag=v0.7.0#a69121bea6e9cd4e330a8fa4aa3affe2122cb851"
+dependencies = [
+ "chrono",
+ "gpui-adaptive-colors",
+ "gpui-android-glue",
+ "gpui-kit",
+]
+
+[[package]]
 name = "filedescriptor"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2509,17 +2520,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fdf242682df893b86f33a73828fb09ca4b2d3bb6cc95249707fc684d27484b91"
 dependencies = [
  "bitflags 2.13.2",
-]
-
-[[package]]
-name = "gpui-adaptive"
-version = "0.5.8"
-source = "git+https://github.com/Akergez/gpui-mobile-components?tag=v0.5.8#16210c3ae797389da7915f2ff9a54e1ea8aac7cd"
-dependencies = [
- "chrono",
- "gpui-adaptive-colors",
- "gpui-android-glue",
- "gpui-kit",
 ]
 
 [[package]]

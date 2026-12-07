@@ -8,7 +8,7 @@
 //!
 //! Three sections — the inbox (every conversation on every server), the
 //! projects, the settings — and the pages under them, which are
-//! [`gpui_adaptive::Route`]s in a [`NavigatorState`]. The navigator puts a
+//! [`fiber::Route`]s in a [`NavigatorState`]. The navigator puts a
 //! page beside the list it was opened from when there is room and over it
 //! when there is not; [`Destinations`] is the way between sections. No page
 //! here knows which of the two it gets.
@@ -16,15 +16,17 @@
 use std::collections::HashMap;
 
 use aiddiction_api::{Instance, Project, ProjectId};
-use gpui_adaptive::IconName;
-use gpui_adaptive::{
+use fiber::IconName;
+use fiber::env::Env;
+use fiber::prim::row;
+use fiber::{
     AppFrame, Avatar, Command, Destination, Destinations, Empty, Navigator, NavigatorEvent,
     NavigatorState, Presence, Route, Screen, Signal, Tone,
 };
 use gpui_kit::prelude::*;
 use gpui_kit::{
-    AnyElement, App, Context, Entity, EntityId, Rems, Render, SharedString, Subscription, Window,
-    div, rems,
+    AnyElement, App, Context, Entity, EntityId, FontWeight, Rems, Render, SharedString,
+    Subscription, Window, div, rems,
 };
 
 use super::chat::ChatView;
@@ -453,12 +455,22 @@ impl Shell {
     fn render_route(
         &mut self,
         route: Page,
-        page: gpui_adaptive::Page,
+        page: fiber::Page,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
-        let screen = match route {
-            Page::Inbox => self.render_inbox(cx),
+        let env = Env::of(window, cx);
+        let desktop = !env.is_compact() && !env.is_touch();
+        self.route_screen(route, window, cx)
+            .page(&page)
+            .header(!desktop)
+            .into_any_element()
+    }
+
+    fn route_screen(&mut self, route: Page, window: &mut Window, cx: &mut Context<Self>) -> Screen {
+        let compact = Env::of(window, cx).is_compact();
+        match route {
+            Page::Inbox => self.render_inbox(compact, cx),
             Page::Projects => self.render_projects(cx),
             Page::Settings => self.render_settings_menu(cx),
             Page::Pick(section) => self.render_pick(section, cx),
@@ -476,8 +488,7 @@ impl Shell {
             Page::Project(id) => self.render_project(id, window, cx),
             Page::Review(id) => self.render_review(id, cx),
             Page::Chat(id) => self.render_chat(id, cx),
-        };
-        screen.page(&page).in_title_bar(true).into_any_element()
+        }
     }
 
     /// What stands beside a section's list with nothing open. Its bar, the
@@ -505,6 +516,18 @@ impl Shell {
                 None => ("Aiddiction".into(), None),
             }
         };
+        let shell = cx.entity().downgrade();
+        let new_project = (section == Section::Projects).then(|| {
+            Command::new("new-project", "New project")
+                .icon(IconName::Plus)
+                .primary()
+                .disabled(self.server.is_none())
+                .on_trigger(move |window, cx| {
+                    shell
+                        .update(cx, |shell, cx| shell.new_project(window, cx))
+                        .ok();
+                })
+        });
         let empty = if self.servers.is_empty() {
             Empty::new(IconName::HardDrive, "Add a server to begin.")
         } else if section == Section::Inbox {
@@ -515,6 +538,7 @@ impl Shell {
         };
         Screen::new(("pick", section as usize), title)
             .when_some(subtitle, |screen, subtitle| screen.subtitle(subtitle))
+            .when_some(new_project, |screen, command| screen.command(command))
             .scrolls(false)
             .content(empty)
     }
@@ -591,9 +615,10 @@ impl Shell {
     }
 
     /// The server in use, heading the rail: its letter and whether it
-    /// answers. Picking it opens the servers.
-    fn render_server_switch(&self, cx: &mut Context<Self>) -> AnyElement {
-        let (letter, presence, name) = match &self.server {
+    /// answers. Picking it opens the servers. A stretched sidebar has room
+    /// for the server's name and address beside the letter.
+    fn render_server_switch(&self, sidebar: bool, cx: &mut Context<Self>) -> AnyElement {
+        let (letter, presence, name, detail) = match &self.server {
             Some(server) => {
                 let server = server.read(cx);
                 let letter = server
@@ -609,23 +634,54 @@ impl Shell {
                     crate::server::Status::Online => Presence::Online,
                     crate::server::Status::Offline(_) => Presence::Busy,
                 };
+                let detail = match &server.status {
+                    crate::server::Status::Connecting => Some("connecting…".to_owned()),
+                    crate::server::Status::Online => Some(server.entry.url.clone()),
+                    crate::server::Status::Offline(error) => Some(error.clone()),
+                };
                 (
                     letter,
                     presence,
                     SharedString::from(server.entry.name.clone()),
+                    detail.map(SharedString::from),
                 )
             }
-            None => ("+".to_owned(), Presence::Offline, "No server".into()),
+            None => ("+".to_owned(), Presence::Offline, "No server".into(), None),
+        };
+        let avatar = Avatar::new("server-avatar", letter)
+            .square()
+            .size(rems(2.5))
+            .presence(presence);
+        let header: AnyElement = if sidebar {
+            row()
+                .w_full()
+                .gap_2()
+                .child(avatar)
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .child(
+                            div()
+                                .text_size(rems(0.875))
+                                .font_weight(FontWeight::MEDIUM)
+                                .truncate()
+                                .child(name.clone()),
+                        )
+                        .when_some(detail, |column, detail| {
+                            column.child(div().text_size(rems(0.75)).truncate().child(detail))
+                        }),
+                )
+                .into_any_element()
+        } else {
+            avatar.into_any_element()
         };
         div()
             .id("rail-server")
+            .when(sidebar, |item| item.w_full())
             .cursor_pointer()
-            .child(
-                Avatar::new("server-avatar", letter)
-                    .square()
-                    .presence(presence),
-            )
-            .tooltip(gpui_adaptive::prim::tooltip(name))
+            .child(header)
+            .tooltip(fiber::prim::tooltip(name))
             .on_click(cx.listener(|this, _, _, cx| this.go_root(Page::Servers, cx)))
             .into_any_element()
     }
@@ -633,7 +689,9 @@ impl Shell {
 
 impl Render for Shell {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let section = self.navigator.read(cx).top().section();
+        let env = Env::of(window, cx);
+        let top = *self.navigator.read(cx).top();
+        let section = top.section();
         let selected = match section {
             Section::Inbox => "inbox",
             Section::Projects => "projects",
@@ -641,9 +699,13 @@ impl Render for Shell {
         };
         let waiting = self.waiting(cx);
         let shell = cx.entity();
+        let primary = self.new_conversation_command(cx);
         let sections = Destinations::new("sections", selected)
             .prefer_rail(true)
-            .header(self.render_server_switch(cx))
+            .primary(primary)
+            .content_gutter(false)
+            .header(self.render_server_switch(false, cx))
+            .header_expanded(self.render_server_switch(true, cx))
             .destination(Destination::new("inbox", "Inbox", IconName::Inbox).count(waiting, true))
             .destination(Destination::new("projects", "Projects", IconName::Folder))
             .destination(Destination::new("settings", "Settings", IconName::Settings).pinned())
@@ -663,9 +725,17 @@ impl Render for Shell {
             shell.update(cx, |shell, cx| shell.render_route(*route, page, window, cx))
         })
         .bar(bar);
-        AppFrame::new("Aiddiction")
-            .title_bar(false)
+        let frame = AppFrame::new("Aiddiction")
             .edge_to_edge(true)
-            .child(sections.content(pages))
+            .child(sections.content(pages));
+        if !env.is_compact() && !env.is_touch() {
+            let header_page = top.wide_detail().unwrap_or(top);
+            let header = self
+                .route_screen(header_page, window, cx)
+                .into_page_header(window, cx);
+            frame.page_header(header)
+        } else {
+            frame
+        }
     }
 }

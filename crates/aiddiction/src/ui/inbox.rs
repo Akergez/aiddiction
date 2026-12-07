@@ -3,9 +3,9 @@
 //! rows and the projects' avatars are shared with the project page.
 
 use aiddiction_api::{PermissionAnswer, Project, ProjectState};
-use gpui_adaptive::IconName;
-use gpui_adaptive::prim::column;
-use gpui_adaptive::{
+use fiber::IconName;
+use fiber::prim::column;
+use fiber::{
     Ask, Avatar, Banner, Collection, Command, Empty, ListRow, Screen, SectionHeader, Signal, Tone,
 };
 use gpui_kit::prelude::*;
@@ -34,7 +34,7 @@ impl Shell {
     }
 
     /// The inbox: every conversation, a section for each project.
-    pub(super) fn render_inbox(&mut self, cx: &mut Context<Self>) -> Screen {
+    pub(super) fn render_inbox(&mut self, compact: bool, cx: &mut Context<Self>) -> Screen {
         let listed = self.listed(cx);
         // A server that does not answer has its conversations missing here:
         // say so rather than let them quietly vanish.
@@ -56,10 +56,15 @@ impl Shell {
                 }
             })
             .collect();
-        let screen = Screen::new("inbox", "Inbox")
-            .root(true)
-            .command(self.new_conversation_command(cx))
-            .banner((!offline.is_empty()).then(|| column().children(offline)));
+        let screen = Screen::new("inbox", "Inbox").root(true);
+        // A rail owns the primary action on desktop; compact windows have
+        // no rail, so the page keeps its FAB/action.
+        let screen = if compact {
+            screen.command(self.new_conversation_command(cx))
+        } else {
+            screen
+        };
+        let screen = screen.banner((!offline.is_empty()).then(|| column().children(offline)));
         if listed.is_empty() {
             let empty = if self.servers.is_empty() {
                 Empty::new(IconName::Inbox, "No server yet")

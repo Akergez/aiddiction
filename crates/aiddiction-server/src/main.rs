@@ -146,7 +146,10 @@ async fn serve(
         catalog,
         projects,
         supervisor: Supervisor::new(events.clone(), store.clone()),
-            orchestration: crate::orchestrate::Orchestrator::new(mcp_url, config.mcp_urls.clone().into_iter().collect()),
+        orchestration: crate::orchestrate::Orchestrator::new(
+            mcp_url,
+            config.mcp_urls.clone().into_iter().collect(),
+        ),
         worktrees: crate::worktrees::Worktrees::open(&config.projects_root, store, events.clone())?,
         events,
     });

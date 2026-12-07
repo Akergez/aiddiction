@@ -5,15 +5,15 @@
 until:page=inbox
 wait:1000
 # Projects, then its new project button.
-click:28,140
+click:40,246
 until:page=projects
-click:378,16
+click:1020,32
 until:dialog=open
-click:620,133
+click:720,338
 wait:800
 shot:existing-folder-browse
 # The folder field.
-click:550,263
+click:550,335
 key:ctrl-a
 type:/tmp
 wait:300

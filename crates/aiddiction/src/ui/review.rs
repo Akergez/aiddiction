@@ -7,7 +7,7 @@ use std::rc::Rc;
 use aiddiction_api::ProjectId;
 use diffreview::DiffRequest;
 use diffreview_ui::{ReviewEvent, ReviewOptions, ReviewView};
-use gpui_adaptive::Screen;
+use fiber::Screen;
 use gpui_kit::{App, AppContext, Context, Entity, Window};
 
 use super::shell::{Page, Shell};

@@ -3,9 +3,7 @@
 //! can be added, edited and removed.
 
 use aiddiction_api::{Agent, AgentSource};
-use gpui_adaptive::{
-    Collection, Command, Icon, IconName, ItemActions, ListRow, Note, Screen, Stack,
-};
+use fiber::{Collection, Command, Icon, IconName, ItemActions, ListRow, Note, Screen, Stack};
 use gpui_kit::prelude::*;
 use gpui_kit::{AppContext, Context, SharedString, Window};
 
