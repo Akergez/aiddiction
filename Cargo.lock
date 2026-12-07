@@ -145,7 +145,7 @@ dependencies = [
 
 [[package]]
 name = "aiddiction"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "aiddiction-api",
  "aiddiction-client",
@@ -170,7 +170,7 @@ dependencies = [
 
 [[package]]
 name = "aiddiction-api"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -179,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "aiddiction-client"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "aiddiction-api",
  "diffreview",
@@ -197,21 +197,21 @@ dependencies = [
 
 [[package]]
 name = "aiddiction-fake-agent"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "aiddiction-paths"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "dirs 6.0.0",
 ]
 
 [[package]]
 name = "aiddiction-server"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "aiddiction-api",
  "aiddiction-client",
@@ -1606,7 +1606,7 @@ dependencies = [
 
 [[package]]
 name = "diffreview"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "serde",
  "tempfile",
@@ -1614,7 +1614,7 @@ dependencies = [
 
 [[package]]
 name = "diffreview-ui"
-version = "2.6.0"
+version = "2.7.0"
 dependencies = [
  "diffreview",
  "gpui-android-glue",
@@ -2002,8 +2002,8 @@ dependencies = [
 
 [[package]]
 name = "fiber"
-version = "0.7.0"
-source = "git+https://github.com/Akergez/gpui-mobile-components?tag=v0.7.0#a69121bea6e9cd4e330a8fa4aa3affe2122cb851"
+version = "0.7.1"
+source = "git+https://github.com/Akergez/gpui-mobile-components?tag=v0.7.1#742f81c2af64f6d1e80d0c028e387a0dbb51ce34"
 dependencies = [
  "chrono",
  "gpui-adaptive-colors",

@@ -650,7 +650,7 @@ impl Shell {
         };
         let avatar = Avatar::new("server-avatar", letter)
             .square()
-            .size(rems(2.5))
+            .size(if sidebar { rems(2.75) } else { rems(3.5) })
             .presence(presence);
         let header: AnyElement = if sidebar {
             row()
