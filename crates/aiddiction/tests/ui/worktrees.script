@@ -52,10 +52,10 @@ until:page=project
 wait:800
 shot:worktrees-running
 # Stop the agent, then the worktree can go.
-click:1060,144
+click:1050,132
 wait:1200
 shot:worktrees-stopped
-click:1052,458
+click:1044,446
 until:dialog=open
 wait:400
 shot:worktrees-remove-confirm

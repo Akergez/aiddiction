@@ -41,7 +41,7 @@ expect:annotations=1
 wait:300
 shot:review-annotated
 # Send to agent.
-click:1050,80
+click:1042,68
 until:page=chat
 until:busy=no
 wait:500

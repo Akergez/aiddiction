@@ -35,7 +35,7 @@ shot:composer-draft
 expect:entries=4
 # Sent: the message and the agent's answer come into the conversation.
 # Not busy=yes: the fake agent's turn may be over before a slow frame.
-click:1066,729
+click:1056,720
 until:entries=6
 until:busy=no
 wait:500
@@ -70,11 +70,11 @@ wait:400
 expect:model=fake-long
 wait:300
 shot:composer-long
-click:700,705
+click:500,680
 type:still here
 wait:200
 shot:composer-long-typed
-click:1066,729
+click:1056,720
 until:entries=8
 # Opened again from the inbox, the conversation is attached to, not
 # created: the mode is still offered, as it was left.
