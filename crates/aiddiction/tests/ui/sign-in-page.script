@@ -18,11 +18,11 @@ key:enter
 until:page=chat
 until:sign-in=choose
 wait:300
-click:1018,620
+click:1010,612
 until:sign-in=agent
 wait:800
 shot:sign-in-page
-click:928,620
+click:892,612
 until:sign-in=choose
 wait:500
 expect:sessions=0

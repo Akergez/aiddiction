@@ -21,7 +21,7 @@ until:sign-in=choose
 wait:300
 shot:sign-in-choose
 # In a terminal: the server runs it and the card shows what it says.
-click:900,620
+click:892,612
 until:sign-in=terminal
 wait:1500
 shot:sign-in-terminal
